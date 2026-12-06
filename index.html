@@ -31,54 +31,61 @@ footer{text-align:center;padding:0 20px 32px;color:#a0aaa1;font-size:10px;line-h
 @media(max-width:480px){header{height:64px;padding:0 15px}.brand{font-size:15px}.brand-mark{width:35px;height:35px}.status{display:none}.install{font-size:11px;padding:8px 11px}main{padding:0 12px;margin:13px auto 30px}.hero,.mood-card,.chat{border-radius:20px}.hero h1{font-size:24px}.hero p{font-size:12px}.illustration{height:112px}.moods{gap:6px}.mood{padding:9px 2px}.mood span{font-size:20px}.chat{min-height:650px}.chat-top{padding:16px}.conversation{padding:18px 14px;min-height:370px}.bubble{font-size:12px;max-width:84%;padding:12px 13px}.suggestions{padding:0 14px 14px}.composer{padding:13px 13px 16px}.tools{padding:0 14px 13px}.send{padding:0 14px}.help-card{padding:14px 16px}}
 </style></head>
 <body>
-<header><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C5 16 4 11 6 7c2-3 5-2 6 1 1-3 4-4 6-1 2 4 1 9-6 13Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div>마음쉼터 AI<small>MIND SHELTER</small></div></div><div class="header-right"><span class="status">일상 정서 지원 체험판</span><button class="install" id="installApp">앱처럼 설치 ↗</button></div></header>
+<header><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20C5 16 4 11 6 7c2-3 5-2 6 1 1-3 4-4 6-1 2 4 1 9-6 13Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div>마음쉼터 AI<small>MIND SHELTER</small></div></div><div class="header-right"><span class="status">일상 정서 지원 체험판</span><button type="button" class="install" id="installApp">앱처럼 설치 ↗</button></div></header>
 <main>
 <section class="left">
  <div class="hero"><div class="eyebrow">A LITTLE PAUSE FOR YOU</div><h1>오늘의 마음에<br>작은 쉼표를.</h1><p>괜찮은 척하지 않아도 돼요.<br>지금 느끼는 감정을 천천히 들여다봐요.</p>
  <div class="illustration"><div class="orb"></div><svg viewBox="0 0 320 165" role="img" aria-label="언덕과 나무, 햇살이 있는 평온한 풍경"><path d="M0 130 Q75 82 143 120 T320 112V165H0Z" fill="#d8e6d1"/><path d="M0 146 Q85 105 165 139T320 132V165H0Z" fill="#a9c6a5"/><path d="M65 130Q72 95 93 82Q110 110 89 133" fill="#719878"/><path d="M86 129Q100 83 127 77Q131 111 101 135" fill="#8bad86"/><path d="M232 133Q224 100 205 91Q197 117 217 137" fill="#719878"/><path d="M216 132Q204 88 180 82Q178 117 203 137" fill="#8bad86"/><path d="M111 136Q160 112 208 136" fill="none" stroke="#547d5d" stroke-width="4" stroke-linecap="round"/><path d="M142 124Q160 109 178 124" fill="none" stroke="#fff9ed" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="57" r="24" fill="#f5dba7"/><path d="M148 59Q160 69 172 59" stroke="#a27d50" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M151 50h.5M169 50h.5" stroke="#a27d50" stroke-width="3" stroke-linecap="round"/></svg></div>
  </div>
  <div class="mood-card"><div class="section-title">지금 기분은 어떤가요?</div><div class="section-sub">가장 가까운 감정을 하나 골라보세요.</div><div class="moods" id="moods">
- <button class="mood" data-mood="편안해요"><span>😌</span><b>편안해요</b></button><button class="mood" data-mood="괜찮아요"><span>🙂</span><b>괜찮아요</b></button><button class="mood" data-mood="답답해요"><span>😶‍🌫️</span><b>답답해요</b></button><button class="mood" data-mood="불안해요"><span>😟</span><b>불안해요</b></button><button class="mood" data-mood="지쳤어요"><span>🥺</span><b>지쳤어요</b></button><button class="mood" data-mood="외로워요"><span>🌧️</span><b>외로워요</b></button>
+ <button type="button" class="mood" data-mood="편안해요"><span>😌</span><b>편안해요</b></button><button type="button" class="mood" data-mood="괜찮아요"><span>🙂</span><b>괜찮아요</b></button><button type="button" class="mood" data-mood="답답해요"><span>😶‍🌫️</span><b>답답해요</b></button><button type="button" class="mood" data-mood="불안해요"><span>😟</span><b>불안해요</b></button><button type="button" class="mood" data-mood="지쳤어요"><span>🥺</span><b>지쳤어요</b></button><button type="button" class="mood" data-mood="외로워요"><span>🌧️</span><b>외로워요</b></button>
  </div></div>
  <div class="help-card"><div class="help-head">♡ 마음을 위한 작은 안내</div><p>이곳은 일상적인 감정 정리를 돕는 체험 서비스예요. 전문 심리상담이나 의료 진단·치료를 대신하지 않아요. 즉각적인 위기 상황에는 112·119 또는 자살예방상담전화 109에 도움을 요청해 주세요.</p></div>
 </section>
 <section class="chat">
- <div class="chat-top"><div class="chat-title"><div class="avatar">🌿</div><div><strong>마음 대화</strong><small><i class="online"></i>편안한 속도로 이야기해요</small></div></div><button class="reset" id="reset">새 대화 ↻</button></div>
+ <div class="chat-top"><div class="chat-title"><div class="avatar">🌿</div><div><strong>마음 대화</strong><small><i class="online"></i>편안한 속도로 이야기해요</small></div></div><button type="button" class="reset" id="reset">새 대화 ↻</button></div>
  <div class="conversation" id="messages" aria-live="polite"><div class="dayline">오늘, 나를 위한 잠깐의 시간</div><div class="message"><div class="bot-face">🌱</div><div class="bubble">안녕하세요. 마음쉼터에 오신 걸 환영해요. ☀️<br><br>오늘 하루는 어땠나요?<br>기분 좋은 일이 있었어도, 마음이 무거웠어도 괜찮아요. 천천히 들려주세요.</div></div></div>
- <div class="suggestions" id="suggestions"><button data-text="그냥 내 이야기를 누군가 들어줬으면 좋겠어요.">그냥 들어줬으면 해요</button><button data-text="마음이 복잡해서 감정을 정리하고 싶어요.">감정을 정리하고 싶어요</button><button data-text="지금 당장 마음을 진정시키고 싶어요.">마음 진정하기</button></div>
- <div class="tools"><button class="tool" id="breathBtn">◌ 1분 호흡 쉬어가기</button><button class="tool" id="journalBtn">✎ 오늘의 마음 질문</button></div>
- <div class="composer"><div class="input-wrap"><textarea id="input" rows="1" maxlength="1200" placeholder="여기에 편하게 적어주세요."></textarea><button class="send" id="send">보내기</button></div><div class="privacy">🔒 대화는 이 브라우저 화면 안에서만 처리되며 저장·전송되지 않아요. 현재는 AI 모델이 연결되지 않은 체험판입니다.</div></div>
+ <div class="suggestions" id="suggestions"><button type="button" data-text="그냥 내 이야기를 누군가 들어줬으면 좋겠어요.">그냥 들어줬으면 해요</button><button type="button" data-text="마음이 복잡해서 감정을 정리하고 싶어요.">감정을 정리하고 싶어요</button><button type="button" data-text="지금 당장 마음을 진정시키고 싶어요.">마음 진정하기</button></div>
+ <div class="tools"><button type="button" class="tool" id="breathBtn">◌ 1분 호흡 쉬어가기</button><button type="button" class="tool" id="journalBtn">✎ 오늘의 마음 질문</button></div>
+ <div class="composer"><div class="input-wrap"><textarea id="input" rows="1" maxlength="1200" placeholder="여기에 편하게 적어주세요."></textarea><button type="button" class="send" id="send">보내기</button></div><div class="privacy">🔒 대화는 이 브라우저 화면 안에서만 처리되며 저장·전송되지 않아요. 현재는 AI 모델이 연결되지 않은 체험판입니다.</div></div>
 </section>
 </main>
 <footer>마음쉼터 AI · 당신의 마음을 존중합니다<br>이 서비스는 전문 의료·심리 상담을 대체하지 않습니다.</footer>
-<div class="modal-backdrop" id="breathModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div style="font-size:27px">🍃</div><h2 id="modalTitle">잠깐, 숨을 골라봐요</h2><p>편안한 자세로 앉아 호흡을 천천히 따라가 보세요.<br>무리하지 말고 자연스럽게 호흡하면 돼요.</p><div class="breath-circle" id="breathCircle"><span id="breathText">준비됐나요?</span></div><div class="modal-actions"><button class="secondary" id="closeBreath">닫기</button><button class="primary" id="startBreath">시작하기</button></div></div></div>
+<div class="modal-backdrop" id="breathModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div style="font-size:27px">🍃</div><h2 id="modalTitle">잠깐, 숨을 골라봐요</h2><p>편안한 자세로 앉아 호흡을 천천히 따라가 보세요.<br>무리하지 말고 자연스럽게 호흡하면 돼요.</p><div class="breath-circle" id="breathCircle"><span id="breathText">준비됐나요?</span></div><div class="modal-actions"><button type="button" class="secondary" id="closeBreath">닫기</button><button type="button" class="primary" id="startBreath">시작하기</button></div></div></div>
 <script>
-const box=document.getElementById('messages'),input=document.getElementById('input');let turns=[],risk=false,selectedMood='';
-let installPrompt=null;const installButton=document.getElementById('installApp');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else{alert('설치 메뉴를 이용해 주세요. Android: 브라우저 메뉴(⋮) → 앱 설치 또는 홈 화면에 추가. iPhone: Safari 공유 버튼 → 홈 화면에 추가.');}});
-if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
-function add(t,user=false){const row=document.createElement('div');row.className='message'+(user?' user':'');if(!user){const face=document.createElement('div');face.className='bot-face';face.textContent='🌱';row.append(face);}const b=document.createElement('div');b.className='bubble';b.textContent=t;row.append(b);box.append(row);box.scrollTop=box.scrollHeight;}
-function reply(s){
- if(/죽고 싶|죽고싶|자살|자해|살기 싫|살기싫|없어지고 싶|끝내고 싶/.test(s)){risk=true;return '이 이야기를 꺼내줘서 고마워요. 지금은 무엇보다 안전이 중요해요. 당장 스스로를 해칠 위험이 있거나 혼자 안전을 지키기 어렵다면 112·119 또는 가까운 응급실에 도움을 요청해 주세요. 한국 자살예방상담전화 109에도 연락할 수 있어요. 가능하면 믿을 수 있는 사람에게 지금 혼자 있지 않도록 곁에 와 달라고 알려주세요. 지금 당장 위험한 상황인가요?';}
- if(risk)return '지금은 혼자 있지 않는 것이 중요해요. 가까운 사람에게 현재 상태를 알리고 함께 있어 달라고 요청해 주세요. 즉각적인 위험이 있으면 112·119 또는 응급실로 연결해 주세요. 109에서도 위기 상담을 받을 수 있습니다.';
- if(/직장|회사|취업|퇴사|업무|공부|시험|일자리/.test(s))return '일과 공부에서 부담이 쌓인 것 같아요. 마음이 무거워지는 데에는 여러 이유가 있을 수 있죠. 지금 가장 크게 힘든 건 업무량이나 결과에 대한 압박인가요, 사람과의 관계인가요, 아니면 앞으로의 불확실성인가요?';
- if(/가족|친구|애인|연인|인간관계|싸웠|다퉜|무시|서운/.test(s))return '가까운 사람과의 일은 마음에 오래 남기 쉽죠. 그만큼 관계를 소중하게 생각하고 있다는 뜻일 수도 있어요. 최근 어떤 일이 있었는지, 가장 마음에 걸린 장면부터 편하게 들려주세요.';
- if(/불안|걱정|초조|무섭|두렵|미래|긴장/.test(s))return '걱정이 계속 이어지면 쉬는 순간에도 긴장이 풀리지 않을 수 있어요. 우선 지금 이 순간에 집중해 봐도 좋아요. 지금 걱정은 이미 일어난 일에 대한 것인가요, 앞으로 일어날지 모르는 일에 대한 것인가요?';
- if(/외롭|무기력|우울|지쳐|힘들|허무|피곤/.test(s))return '기운이 떨어진 상태에서는 평소 쉬웠던 일도 크게 느껴질 수 있어요. 억지로 괜찮아지려 하지 않아도 됩니다. 오늘은 어떤 순간에 특히 그런 기분이 들었나요?';
- if(/어떻게|방법|해결|어쩌지|어떡해/.test(s))return '바로 결론을 내리기보다 선택지를 천천히 나눠볼게요. 지금 가장 바라는 변화는 상황을 바꾸는 것인가요, 누군가와 대화하는 것인가요, 아니면 우선 내 마음을 조금 가라앉히는 것인가요?';
- if(turns.length===1)return '말해줘서 고마워요. 제가 섣불리 결론 내리지 않고 더 이해해 볼게요. 그 일이 있었을 때 가장 먼저 들었던 감정은 무엇이었나요?';
- return '조금 더 이야기해 줘서 고마워요. 지금까지 이야기 중에서 가장 먼저 다뤄보고 싶은 부분은 무엇인가요? 말이 정리되지 않아도 괜찮아요.';
-}
-function send(s=input.value){s=s.trim();if(!s)return;add(s,true);turns.push(s);input.value='';input.style.height='auto';setTimeout(()=>add(reply(s)),220);}
-document.getElementById('send').onclick=()=>send();input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,110)+'px';});
-document.querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>send(b.dataset.text));
-document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedMood=b.dataset.mood;send('지금 제 기분은 '+selectedMood+'에 가까워요.');}));
-document.getElementById('reset').onclick=()=>{box.innerHTML='<div class="dayline">오늘, 나를 위한 잠깐의 시간</div>';turns=[];risk=false;selectedMood='';document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));add('다시 만났네요. 지금 마음은 어떤가요? 편한 말로 천천히 들려주세요.');};
-document.getElementById('journalBtn').onclick=()=>send('오늘 나에게 가장 필요했던 것은 무엇이었을까요?');
-const modal=document.getElementById('breathModal'),circle=document.getElementById('breathCircle'),breathText=document.getElementById('breathText');let breathTimer=null,breathStep=0,breathCount=0;
-document.getElementById('breathBtn').onclick=()=>{modal.classList.add('show');breathText.textContent='준비됐나요?';circle.classList.remove('expand');};
-document.getElementById('closeBreath').onclick=()=>{modal.classList.remove('show');clearInterval(breathTimer);breathTimer=null;};
-document.getElementById('startBreath').onclick=()=>{clearInterval(breathTimer);breathCount=0;const steps=[['천천히 들이마셔요',true],['부드럽게 내쉬어요',false]];const tick=()=>{const step=steps[breathCount%2];breathText.textContent=step[0];circle.classList.toggle('expand',step[1]);breathCount++;if(breathCount>=8){clearInterval(breathTimer);breathTimer=null;breathText.textContent='잘했어요 🌿';circle.classList.remove('expand');}};tick();breathTimer=setInterval(tick,4000);};
-modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('show');clearInterval(breathTimer);}});
+(function(){
+ const $=id=>document.getElementById(id);
+ const box=$('messages'),input=$('input');let turns=[],risk=false,installPrompt=null,breathTimer=null,breathCount=0;
+ const modal=$('breathModal'),circle=$('breathCircle'),breathText=$('breathText');
+ function add(text,user){const row=document.createElement('div');row.className='message'+(user?' user':'');if(!user){const face=document.createElement('div');face.className='bot-face';face.textContent='🌱';row.appendChild(face);}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.appendChild(bubble);box.appendChild(row);box.scrollTop=box.scrollHeight;}
+ function answer(s){
+  if(/죽고 싶|죽고싶|자살|자해|살기 싫|살기싫|없어지고 싶|끝내고 싶/.test(s)){risk=true;return '이 이야기를 꺼내줘서 고마워요. 지금은 안전이 가장 중요해요. 당장 스스로를 해칠 위험이 있다면 112·119 또는 가까운 응급실에 도움을 요청해 주세요. 자살예방상담전화 109에도 연락할 수 있어요. 가능하면 믿을 수 있는 사람에게 지금 곁에 있어 달라고 알려주세요. 지금 당장 위험한 상황인가요?';}
+  if(risk)return '지금은 혼자 있지 않는 것이 중요해요. 가까운 사람에게 현재 상태를 알리고 함께 있어 달라고 요청해 주세요. 즉각적인 위험이 있으면 112·119 또는 응급실, 자살예방상담전화 109에 도움을 요청해 주세요.';
+  if(/직장|회사|취업|퇴사|업무|공부|시험|일자리/.test(s))return '일과 공부에서 부담이 쌓인 것 같아요. 지금 가장 크게 힘든 건 업무량이나 결과에 대한 압박인가요, 사람과의 관계인가요, 아니면 앞으로의 불확실성인가요?';
+  if(/가족|친구|애인|연인|인간관계|싸웠|다퉜|무시|서운/.test(s))return '가까운 사람과의 일은 마음에 오래 남기 쉽죠. 최근 어떤 일이 있었는지, 가장 마음에 걸린 장면부터 편하게 들려주세요.';
+  if(/불안|걱정|초조|무섭|두렵|미래|긴장/.test(s))return '걱정이 이어지면 쉬는 순간에도 긴장이 풀리지 않을 수 있어요. 지금 걱정은 이미 일어난 일에 대한 것인가요, 앞으로 일어날지 모르는 일에 대한 것인가요?';
+  if(/외롭|무기력|우울|지쳐|힘들|허무|피곤/.test(s))return '기운이 떨어진 상태에서는 평소 쉬웠던 일도 크게 느껴질 수 있어요. 오늘은 어떤 순간에 특히 그런 기분이 들었나요?';
+  if(turns.length===1)return '말해줘서 고마워요. 제가 섣불리 결론 내리지 않고 더 이해해 볼게요. 그 일이 있었을 때 가장 먼저 들었던 감정은 무엇이었나요?';
+  return '조금 더 이야기해 줘서 고마워요. 지금까지 이야기 중에서 가장 먼저 다뤄보고 싶은 부분은 무엇인가요? 말이 정리되지 않아도 괜찮아요.';
+ }
+ function send(text){const s=(text===undefined?input.value:text).trim();if(!s)return;add(s,true);turns.push(s);input.value='';input.style.height='auto';setTimeout(()=>add(answer(s),false),180);}
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='send'){send();return;}
+  if(b.dataset.text){send(b.dataset.text);return;}
+  if(b.classList.contains('mood')){document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));b.classList.add('active');send('지금 제 기분은 '+b.dataset.mood+'에 가까워요.');return;}
+  if(b.id==='reset'){box.innerHTML='<div class="dayline">오늘, 나를 위한 잠깐의 시간</div>';turns=[];risk=false;document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));add('다시 만났네요. 지금 마음은 어떤가요? 편한 말로 천천히 들려주세요.',false);return;}
+  if(b.id==='journalBtn'){send('오늘 나에게 가장 필요했던 것은 무엇이었을까요?');return;}
+  if(b.id==='breathBtn'){modal.classList.add('show');breathText.textContent='준비됐나요?';circle.classList.remove('expand');return;}
+  if(b.id==='closeBreath'){modal.classList.remove('show');clearInterval(breathTimer);return;}
+  if(b.id==='startBreath'){clearInterval(breathTimer);breathCount=0;const tick=()=>{const inhale=breathCount%2===0;breathText.textContent=inhale?'천천히 들이마셔요':'부드럽게 내쉬어요';circle.classList.toggle('expand',inhale);breathCount++;if(breathCount>=8){clearInterval(breathTimer);breathText.textContent='잘했어요 🌿';circle.classList.remove('expand');}};tick();breathTimer=setInterval(tick,4000);return;}
+  if(b.id==='installApp'){if(installPrompt){installPrompt.prompt();installPrompt.userChoice.finally(()=>installPrompt=null);}else alert('Android: 브라우저 메뉴(⋮) → 앱 설치/홈 화면에 추가. iPhone: Safari 공유 버튼 → 홈 화면에 추가.');}
+ });
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+ input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,110)+'px';});
+ modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('show');clearInterval(breathTimer);}});
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+ if('serviceWorker'in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+ window.addEventListener('error',e=>{console.error('Mind Shelter error:',e.message);});
+})();
 </script></body></html>
