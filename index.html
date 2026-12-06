@@ -101,27 +101,62 @@ footer{text-align:center;padding:0 20px 32px;color:#a0aaa1;font-size:10px;line-h
         '그 기쁨을 만든 작은 요소가 무엇이었을까요? 다음에도 비슷한 순간을 만들 수 있을지 함께 찾아봐요.'
       ]}
     ];
+    const context={topic:'',emotion:'',lastPrompt:'',topicTurns:0};
+    function detectTopic(s){
+      if(/직장|회사|취업|퇴사|업무|공부|시험|일자리/.test(s))return '일과 공부';
+      if(/가족|친구|애인|연인|인간관계|싸웠|다퉜|무시|서운/.test(s))return '가까운 사람과의 관계';
+      if(/돈|경제|생활비|월세|빚|금전/.test(s))return '경제적인 부담';
+      if(/건강|병원|통증|아프|몸이/.test(s))return '건강과 몸 상태';
+      if(/불안|걱정|초조|무섭|두렵|미래|긴장/.test(s))return '불안과 걱정';
+      if(/외롭|무기력|우울|지쳐|힘들|허무|피곤/.test(s))return '지침과 무기력';
+      if(/기쁘|행복|좋았|설레|뿌듯|감사|즐거/.test(s))return '기분 좋은 일';
+      return '';
+    }
+    function detectEmotion(s){
+      if(/화나|짜증|분노|열받/.test(s))return '화가 나는 마음';
+      if(/서운|속상|슬프|눈물|울었/.test(s))return '속상하고 슬픈 마음';
+      if(/불안|걱정|초조|두렵|무섭/.test(s))return '불안한 마음';
+      if(/외롭|혼자/.test(s))return '외로운 마음';
+      if(/지쳐|피곤|힘들|무기력/.test(s))return '지치고 무거운 마음';
+      if(/기쁘|행복|뿌듯|즐거|좋았/.test(s))return '기쁘고 편안한 마음';
+      return '';
+    }
     function answer(s){
       if(/죽고 싶|죽고싶|자살|자해|살기 싫|살기싫|없어지고 싶|끝내고 싶/.test(s)){risk=true;return '이 이야기를 꺼내줘서 고마워요. 지금은 안전이 가장 중요해요. 당장 스스로를 해칠 위험이 있다면 112·119 또는 가까운 응급실에 도움을 요청해 주세요. 자살예방상담전화 109에도 연락할 수 있어요. 가능하면 믿을 수 있는 사람에게 지금 곁에 있어 달라고 알려주세요. 지금 당장 위험한 상황인가요?';}
       if(risk)return '지금은 혼자 있지 않는 것이 중요해요. 가까운 사람에게 현재 상태를 알리고 함께 있어 달라고 요청해 주세요. 즉각적인 위험이 있으면 112·119 또는 응급실, 자살예방상담전화 109에 도움을 요청해 주세요.';
-      let pool=replyPools.find(p=>p.test.test(s));
-      let options=pool?pool.items:[
-        '말해줘서 고마워요. 그 이야기를 조금 더 이해하고 싶어요. 지금 가장 마음에 걸리는 부분은 무엇인가요?',
-        '그렇게 느끼게 된 데에는 나름의 이유가 있을 거예요. 그 순간 어떤 생각이 가장 먼저 들었나요?',
-        '서둘러 답을 찾지 않아도 괜찮아요. 지금 마음을 한 단어로 표현한다면 어떤 말이 떠오르나요?',
-        '제가 섣불리 판단하지 않고 들어볼게요. 그 일이 당신에게 어떤 의미였는지 이야기해 줄래요?',
-        '조금 더 편한 속도로 이야기해 봐요. 지금 가장 먼저 정리하고 싶은 것은 감정인가요, 상황인가요?'
-      ];
-      if(turns.length>1 && /그렇|맞아|응|네|아니|모르겠|잘 모르/.test(s)){
+      const foundTopic=detectTopic(s), foundEmotion=detectEmotion(s);
+      if(foundTopic){context.topic=foundTopic;context.topicTurns=0;}
+      else if(context.topic)context.topicTurns++;
+      if(foundEmotion)context.emotion=foundEmotion;
+      const followUp=/그 사람|그때|그게|그래서|그런데|아까|말했듯|맞아|응|네|모르겠|잘 모르|그렇/.test(s);
+      let options=[];
+      if(followUp && context.topic){
+        options=[
+          '아까 이야기한 '+context.topic+' 문제를 계속 생각하고 있군요. 그중에서도 지금 가장 마음에 남아 있는 부분은 무엇인가요?',
+          '앞서 나눴던 '+context.topic+' 이야기를 이어서 들어볼게요. 제가 놓친 부분이나 새롭게 떠오른 점이 있나요?',
+          '그 이야기가 아직 마음에 남아 있나 봐요. 지금은 해결 방법을 같이 찾고 싶은가요, 아니면 조금 더 털어놓고 싶은가요?',
+          '제가 이해한 흐름이 맞는지 확인하고 싶어요. '+(context.emotion?'그때 '+context.emotion+'도 느꼈던 것 같아요. ':'')+'지금도 비슷한 마음인가요?'
+        ];
+      } else {
+        let pool=replyPools.find(p=>p.test.test(s));
+        options=pool?pool.items:[
+          '말해줘서 고마워요. 그 이야기를 조금 더 이해하고 싶어요. 지금 가장 마음에 걸리는 부분은 무엇인가요?',
+          '그렇게 느끼게 된 데에는 나름의 이유가 있을 거예요. 그 순간 어떤 생각이 가장 먼저 들었나요?',
+          '서둘러 답을 찾지 않아도 괜찮아요. 지금 마음을 한 단어로 표현한다면 어떤 말이 떠오르나요?',
+          '제가 섣불리 판단하지 않고 들어볼게요. 그 일이 당신에게 어떤 의미였는지 이야기해 줄래요?',
+          '조금 더 편한 속도로 이야기해 봐요. 지금 가장 먼저 정리하고 싶은 것은 감정인가요, 상황인가요?'
+        ];
+      }
+      if(context.topic && context.topicTurns>=2 && !foundTopic){
         options=options.concat([
-          '앞서 이야기한 마음이 아직 이어지고 있군요. 그중에서도 지금 가장 크게 남아 있는 감정은 무엇인가요?',
-          '조금씩 정리해 봐도 좋아요. 제가 이해한 내용 중 맞지 않는 부분이 있으면 편하게 바로잡아 주세요.'
+          '지금까지 '+context.topic+' 이야기를 나눴는데, 처음보다 마음이 조금 정리됐나요? 아직 남아 있는 부분도 괜찮으니 이야기해 주세요.',
+          '이 문제를 한꺼번에 풀 필요는 없어요. '+context.topic+'와 관련해서 오늘 할 수 있는 가장 작은 일 하나를 찾는다면 무엇일까요?'
         ]);
       }
       let available=options.filter(x=>!recentReplies.includes(x));
       if(!available.length){recentReplies.length=0;available=options;}
       const chosen=available[Math.floor(Math.random()*available.length)];
-      recentReplies.push(chosen);if(recentReplies.length>6)recentReplies.shift();
+      recentReplies.push(chosen);if(recentReplies.length>8)recentReplies.shift();
       return chosen;
     }
     function send(text){
@@ -136,7 +171,7 @@ footer{text-align:center;padding:0 20px 32px;color:#a0aaa1;font-size:10px;line-h
       document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));b.classList.add('active');send('지금 제 기분은 '+b.dataset.mood+'에 가까워요.');
     }));
     document.querySelectorAll('[data-text]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.text)));
-    $('reset').addEventListener('click',()=>{box.innerHTML='<div class="dayline">오늘, 나를 위한 잠깐의 시간</div>';turns=[];risk=false;document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));add('다시 만났네요. 지금 마음은 어떤가요? 편한 말로 천천히 들려주세요.',false);});
+    $('reset').addEventListener('click',()=>{box.innerHTML='<div class="dayline">오늘, 나를 위한 잠깐의 시간</div>';turns=[];risk=false;context.topic='';context.emotion='';context.lastPrompt='';context.topicTurns=0;recentReplies.length=0;document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));add('새 대화를 시작할게요. 이전 대화의 맥락은 여기서 초기화했어요. 지금 마음은 어떤가요?',false);});
     $('journalBtn').addEventListener('click',()=>send('오늘 나에게 가장 필요했던 것은 무엇이었을까요?'));
     $('breathBtn').addEventListener('click',()=>{modal.classList.add('show');breathText.textContent='준비됐나요?';circle.classList.remove('expand');});
     $('closeBreath').addEventListener('click',()=>{modal.classList.remove('show');clearInterval(breathTimer);});
