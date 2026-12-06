@@ -1,0 +1,20 @@
+{
+  "id": "/test_0928_02/",
+  "name": "마음쉼터 AI",
+  "short_name": "마음쉼터",
+  "description": "일상 정서 지원 체험판",
+  "lang": "ko",
+  "start_url": "/test_0928_02/",
+  "scope": "/test_0928_02/",
+  "display": "standalone",
+  "background_color": "#fbfaf5",
+  "theme_color": "#416b55",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
